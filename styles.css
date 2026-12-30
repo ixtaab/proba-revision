@@ -651,7 +651,26 @@ button {
 }
 
 /* Priority Cards */
+[data-theme="dark"] .btn:not(.btn-primary):not(.btn-emerald):not(.btn-amber) {
+  background: var(--bg-muted);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+[data-theme="dark"] .btn:not(.btn-primary):not(.btn-emerald):not(.btn-amber):hover {
+  background: var(--bg-hover);
+}
+
+[data-theme="dark"] .nav-item.active {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(129, 140, 248, 0.45);
+  color: #c7d2fe;
+}
+
 .prio-card {
+  overflow-wrap: break-word;
+  word-break: normal;
+  min-width: 0;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1226,7 +1245,7 @@ table.data-table .cell-zero-trap {
   border-color: var(--amber-border);
 }
 
-.fc-extra-box strong {
+.fc-extra-box > strong {
   display: block;
   font-size: 0.74rem;
   text-transform: uppercase;

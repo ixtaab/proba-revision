@@ -52,6 +52,7 @@
   // Mock Exam state
   let mockCourseIds = [1, 3, 6, 12, 15]; // Initial 5 official questions drawn from the 15
   let mockRevealAll = false;
+  let mockChecks = {}; // { [qid]: { val, ok, msg } }
   let timerSeconds = 90 * 60;
   let timerRunning = false;
   let timerInterval = null;
@@ -59,7 +60,7 @@
   const SPRINT_BLOCKS = [
     { id: 'b1', time: '1h00', title: 'Les 15 questions de cours officielles', desc: 'Parcours les 15 flashcards jusqu’à tout maîtriser : c’est 4 points garantis le 7 janvier.', targetView: 'flashcards' },
     { id: 'b2', time: '1h30', title: 'Chapitre 1A : Univers, événements & ensembles', desc: 'Lis la fiche visuelle 1A puis fais les exos TD1 : 1, 4 et 5 (sans regarder la correction).', targetView: 'courses', chapter: 'chap1a' },
-    { id: 'b3', time: '2h00', title: 'Chapitre 1B : Dénombrement (Poids fort !)', desc: 'Maîtrise l’arbre de décision (n^k, A_n^k, C(n,k)) puis fais TD1 : 7, 10 et 11.', targetView: 'courses', chapter: 'chap1b' },
+    { id: 'b3', time: '2h00', title: 'Chapitre 1B : Dénombrement (Poids fort !)', desc: String.raw`Maîtrise l’arbre de décision ($n^k$, $A_n^k$, $\binom{n}{k}$) puis fais TD1 : 7, 10 et 11.`, targetView: 'courses', chapter: 'chap1b' },
     { id: 'b4', time: '1h30', title: 'Chapitre 2 : Probabilités finies & Poincaré', desc: 'Réflexe « au moins un » et découpage disjoint, puis TD1 : 14, 16 et 17.', targetView: 'courses', chapter: 'chap2' },
     { id: 'b5', time: '2h00', title: 'Chapitre 3 : Conditionnement, Bayes & Indépendance', desc: 'Arbres pondérés, piège incompatible ≠ indépendant, puis TD2 : 2, 3, 4, 7 et 9.', targetView: 'courses', chapter: 'chap3' },
     { id: 'b6', time: '2h00', title: 'Chapitres 4–6 + Test blanc 1h30 chronométré', desc: '5 lois usuelles, tableaux conjoints, espérance, TD2 : 13 & 16, puis simule l’examen réel.', targetView: 'mock-exam' }
@@ -135,6 +136,11 @@
     document.getElementById('global-progress-pct').textContent = `${s.pct}%`;
     document.getElementById('global-progress-bar').style.width = `${s.pct}%`;
     document.getElementById('global-progress-detail').textContent = `${s.done} / ${s.total} éléments validés`;
+    const examBadge = document.querySelector('.nav-badge-new');
+    if (examBadge) {
+      const sc = computeMockScore();
+      examBadge.textContent = sc > 0 ? `${sc.toFixed(1).replace(/\.0$/, '')}/20` : '/20';
+    }
   }
 
   /* ---------------- Navigation ---------------- */
@@ -251,9 +257,9 @@
           <h3>Important à sécuriser</h3>
           <ul>
             <li><strong>Indépendance</strong> d’événements (2 à 2 vs mutuelle, incompatibles ≠ indépendants).</li>
-            <li>Les <strong>5 lois usuelles</strong> + espérances ($\mathcal{U}, \mathcal{B}(p), \mathcal{B}(n,p), \mathcal{G}(p), \mathcal{P}(\lambda)$).</li>
+            <li>Les <strong>5 lois usuelles</strong> + espérances ($\\mathcal{U}, \\mathcal{B}(p), \\mathcal{B}(n,p), \\mathcal{G}(p), \\mathcal{P}(\\lambda)$).</li>
             <li><strong>Tableaux de loi conjointe</strong> : lois marginales &amp; test d’indépendance de $(X, Y)$.</li>
-            <li><strong>Linéarité de l’espérance</strong> : $\mathbb{E}(aX+bY) = a\mathbb{E}(X)+b\mathbb{E}(Y)$.</li>
+            <li><strong>Linéarité de l’espérance</strong> : $\\mathbb{E}(aX+bY) = a\\mathbb{E}(X)+b\\mathbb{E}(Y)$.</li>
           </ul>
         </div>
         <div class="prio-card prio-out">
@@ -954,14 +960,16 @@
                     </div>
                   </div>
                   <div class="exo-statement">${q.prompt}</div>
-                  ${q.check ? `
+                  ${q.check ? (() => {
+                    const saved = mockChecks[q.id];
+                    return `
                     <div class="quick-check">
                       <label for="chk-${q.id}">${q.check.label}</label>
-                      <input type="text" id="chk-${q.id}" placeholder="${q.check.placeholder}" />
+                      <input type="text" id="chk-${q.id}" placeholder="${q.check.placeholder}" value="${saved ? saved.val.replace(/"/g, '&quot;') : ''}" />
                       <button class="btn btn-sm" data-verify="${q.id}">Vérifier</button>
-                      <span class="check-feedback" id="fb-${q.id}"></span>
-                    </div>
-                  ` : ''}
+                      <span class="check-feedback ${saved ? (saved.ok ? 'ok' : 'ko') : ''}" id="fb-${q.id}">${saved ? saved.msg : ''}</span>
+                    </div>`;
+                  })() : ''}
                   <button class="btn btn-sm" style="margin-top:0.55rem;" data-mock-sol="${q.id}">${isOpen ? 'Masquer le corrigé' : 'Voir le corrigé'}</button>
                   <div class="collapse-panel solution ${isOpen ? 'open' : ''}">
                     <div class="panel-heading">Corrigé rédigé</div>
@@ -1038,6 +1046,7 @@
           state.examGrades[id] = val;
         }
         saveState();
+        updateSidebarProgress();
         renderMockExam();
         renderMath(mainEl);
       });
@@ -1050,7 +1059,8 @@
         const fb = document.getElementById(`fb-${qid}`);
         const q = findExamQuestion(qid);
         if (!q || !q.check) return;
-        const raw = input.value.trim().replace(/\s+/g, '').replace(',', '.');
+        const val = input.value;
+        const raw = val.trim().replace(/\s+/g, '').replace(',', '.');
         const accepted = q.check.accepted.map(a => String(a).replace(/\s+/g, '').replace(',', '.'));
         let ok = accepted.includes(raw);
         if (!ok && q.check.numeric !== undefined) {
@@ -1065,7 +1075,9 @@
             ok = true;
           }
         }
-        fb.textContent = ok ? `✓ Bravo ! (${q.check.display})` : `✗ Essaie encore (ou ouvre le corrigé)`;
+        const msg = ok ? `✓ Bravo ! (${q.check.display})` : `✗ Essaie encore (ou ouvre le corrigé)`;
+        mockChecks[qid] = { val, ok, msg };
+        fb.textContent = msg;
         fb.className = `check-feedback ${ok ? 'ok' : 'ko'}`;
       });
     });

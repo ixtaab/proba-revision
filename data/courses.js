@@ -240,8 +240,8 @@ window.COURSES_DATA = [
     <!-- Branches from root -->
     <path d="M 320 58 L 210 96" class="ln"/>
     <path d="M 440 58 L 610 156" class="ln"/>
-    <text x="230" y="75" class="t-e">OUI (liste ordonnée)</text>
-    <text x="530" y="102" class="t-e" style="fill:#e11d48;">NON (simultané / partie)</text>
+    <text x="115" y="76" class="t-e">OUI (liste ordonnée)</text>
+    <text x="536" y="102" class="t-e" style="fill:#e11d48;">NON (simultané / partie)</text>
 
     <!-- Q2 -->
     <rect x="90" y="96" width="240" height="48" rx="12" class="nd-q"/>

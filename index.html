@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction aux probabilités — Révision Examen Janvier 2027 (L2 Info Nantes)</title>
+  <meta name="description" content="Site de révision complet, visuel et aéré pour l'UE Introduction aux probabilités (MP:XLG3MU050) — L2 Informatique Nantes Université, examen du 7 janvier 2027." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+      <button id="menu-toggle" class="icon-btn" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="mobile-brand">
+        <span class="brand-dot"></span>
+        <span>Probas · L2 Info</span>
+      </div>
+      <button id="theme-toggle-mobile" class="icon-btn" aria-label="Changer de thème"></button>
+    </header>
+
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-badge">ℙ</div>
+          <div>
+            <div class="brand-title">Intro aux Probabilités</div>
+            <div class="brand-sub">MP:XLG3MU050 · Nantes L2</div>
+          </div>
+        </div>
+        <button id="theme-toggle" class="icon-btn theme-btn" aria-label="Changer de thème" title="Mode clair / sombre"></button>
+      </div>
+
+      <div class="exam-countdown-card">
+        <div class="countdown-label">Examen unique · 100 % note</div>
+        <div class="countdown-date">Jeudi 7 janvier 2027 · 1h30</div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">Stratégie 10h</span>
+        </button>
+        <button class="nav-item" data-view="courses">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Fiches visuelles</span>
+          <span class="nav-count" id="nav-count-courses">0/6</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">15 Questions de cours</span>
+          <span class="nav-count" id="nav-count-flashcards">0/15</span>
+        </button>
+        <button class="nav-item" data-view="exercises">
+          <span class="nav-icon">🧩</span>
+          <span class="nav-label">16 Exos types</span>
+          <span class="nav-count" id="nav-count-exercises">0/16</span>
+        </button>
+        <button class="nav-item" data-view="mock-exam">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">Test blanc (1h30)</span>
+          <span class="nav-badge-new">/20</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>Progression globale</span>
+          <strong id="global-progress-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="global-progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="progress-breakdown" id="global-progress-detail">0 / 37 éléments validés</div>
+        <button id="reset-progress-btn" class="text-btn-subtle" type="button">Réinitialiser ma progression</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+      <!-- Dynamic view injected here by app.js -->
+    </main>
+  </div>
+
+  <script src="data/courses.js"></script>
+  <script src="data/flashcards.js"></script>
+  <script src="data/exercises.js"></script>
+  <script src="data/mock-exam.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

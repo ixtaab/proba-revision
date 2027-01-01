@@ -81,15 +81,15 @@ window.EXERCISES_DATA = [
     hint: String.raw`<p>Pense aux contraires ! Q6 (« un au plus ») est le contraire de Q5 (« au moins deux »), et Q9 (« au plus deux ») est le contraire de Q3 (« les trois »). Utilise les lois de De Morgan.</p>`,
     solution: String.raw`
 <ol>
-  <li>$A_1 \cap A_2^c \cap A_3^c$</li>
-  <li>$A_1 \cap A_2^c \cap A_3$</li>
+  <li>$A_1 \cap \overline{A_2} \cap \overline{A_3}$</li>
+  <li>$A_1 \cap \overline{A_2} \cap A_3$</li>
   <li>$A_1 \cap A_2 \cap A_3$</li>
   <li>$A_1 \cup A_2 \cup A_3$</li>
   <li>$(A_1 \cap A_2) \cup (A_1 \cap A_3) \cup (A_2 \cap A_3)$</li>
-  <li>$(A_1^c \cap A_2^c) \cup (A_1^c \cap A_3^c) \cup (A_2^c \cap A_3^c)$ <em>(plus court que lister les 4 cas disjoints !)</em></li>
-  <li>$A_1^c \cap A_2^c \cap A_3^c = (A_1 \cup A_2 \cup A_3)^c$</li>
-  <li>$(A_1 \cap A_2 \cap A_3^c) \cup (A_1 \cap A_2^c \cap A_3) \cup (A_1^c \cap A_2 \cap A_3)$</li>
-  <li>$A_1^c \cup A_2^c \cup A_3^c = (A_1 \cap A_2 \cap A_3)^c$</li>
+  <li>$(\overline{A_1} \cap \overline{A_2}) \cup (\overline{A_1} \cap \overline{A_3}) \cup (\overline{A_2} \cap \overline{A_3})$ <em>(plus court que lister les 4 cas disjoints !)</em></li>
+  <li>$\overline{A_1} \cap \overline{A_2} \cap \overline{A_3} = \overline{A_1 \cup A_2 \cup A_3}$</li>
+  <li>$(A_1 \cap A_2 \cap \overline{A_3}) \cup (A_1 \cap \overline{A_2} \cap A_3) \cup (\overline{A_1} \cap A_2 \cap A_3)$</li>
+  <li>$\overline{A_1} \cup \overline{A_2} \cup \overline{A_3} = \overline{A_1 \cap A_2 \cap A_3}$</li>
 </ol>`
   },
 
@@ -210,18 +210,18 @@ window.EXERCISES_DATA = [
   <li>aucun des trois événements ne se réalise ;</li>
   <li>pas plus de deux événements ne se réalisent.</li>
 </ol>`,
-    hint: String.raw`<p>Pour Q3 et Q4, utilise la décomposition disjointe : $\mathbb{P}(X) = \mathbb{P}(X \cap Y) + \mathbb{P}(X \cap Y^c)$ ! Et pour Q5, applique la formule de Poincaré à 3 événements.</p>`,
+    hint: String.raw`<p>Pour Q3 et Q4, utilise la décomposition disjointe : $\mathbb{P}(X) = \mathbb{P}(X \cap Y) + \mathbb{P}(X \cap \overline{Y})$ ! Et pour Q5, applique la formule de Poincaré à 3 événements.</p>`,
     solution: String.raw`
 <ol>
   <li>$A \cap B$ : par Poincaré, $\mathbb{P}(A\cap B) = \mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cup B) = 0{,}5 + 0{,}7 - 0{,}9 = \mathbf{0{,}3}$.</li>
   <li>$A \cap B \cap C$ : donné directement → $\mathbf{0{,}1}$.</li>
-  <li>$A \cap B \cap C^c$ : $\mathbb{P}(A\cap B) - \mathbb{P}(A\cap B\cap C) = 0{,}3 - 0{,}1 = \mathbf{0{,}2}$.</li>
-  <li>$A \cap B^c \cap C^c$ : $\mathbb{P}(A) - \mathbb{P}(A\cap B) - \mathbb{P}(A\cap C) + \mathbb{P}(A\cap B\cap C) = 0{,}5 - 0{,}3 - 0{,}2 + 0{,}1 = \mathbf{0{,}1}$.</li>
+  <li>$A \cap B \cap \overline{C}$ : $\mathbb{P}(A\cap B) - \mathbb{P}(A\cap B\cap C) = 0{,}3 - 0{,}1 = \mathbf{0{,}2}$.</li>
+  <li>$A \cap \overline{B} \cap \overline{C}$ : $\mathbb{P}(A) - \mathbb{P}(A\cap B) - \mathbb{P}(A\cap C) + \mathbb{P}(A\cap B\cap C) = 0{,}5 - 0{,}3 - 0{,}2 + 0{,}1 = \mathbf{0{,}1}$.</li>
   <li>$A \cup B \cup C$ : par Poincaré à 3 événements :
     $$\mathbb{P}(A\cup B\cup C) = 0{,}5 + 0{,}7 + 0{,}5 - 0{,}3 - 0{,}2 - 0{,}3 + 0{,}1 = \mathbf{1}$$
     <em>($A \cup B \cup C$ est presque sûr !)</em></li>
-  <li>$A^c \cap B^c \cap C^c = (A \cup B \cup C)^c$ : $1 - \mathbb{P}(A\cup B\cup C) = 1 - 1 = \mathbf{0}$.</li>
-  <li>$(A \cap B \cap C)^c$ : $1 - \mathbb{P}(A\cap B\cap C) = 1 - 0{,}1 = \mathbf{0{,}9}$.</li>
+  <li>$\overline{A} \cap \overline{B} \cap \overline{C} = \overline{A \cup B \cup C}$ : $1 - \mathbb{P}(A\cup B\cup C) = 1 - 1 = \mathbf{0}$.</li>
+  <li>$\overline{A \cap B \cap C}$ : $1 - \mathbb{P}(A\cap B\cap C) = 1 - 0{,}1 = \mathbf{0{,}9}$.</li>
 </ol>`
   },
   {
@@ -343,20 +343,20 @@ window.EXERCISES_DATA = [
   <li>si une personne saine passe le test, celui-ci est négatif à $99{,}9\,\%$.</li>
 </ul>
 <ol>
-  <li>Calculer le taux de faux positifs $\mathbb{P}(T \mid M^c)$ (et préciser la différence avec $\mathbb{P}(T \cap M^c)$).</li>
+  <li>Calculer le taux de faux positifs $\mathbb{P}(T \mid \overline{M})$ (et préciser la différence avec $\mathbb{P}(T \cap \overline{M})$).</li>
   <li>Calculer la probabilité qu’une personne soit à la fois malade et testée négative (faux négatif).</li>
   <li>Calculer la probabilité qu’une personne dont le test est positif soit réellement malade.</li>
   <li>Le test est-il fiable ?</li>
 </ol>`,
     hint: String.raw`<p>Pose $M$ = « malade » ($\mathbb{P}(M) = 10^{-4}$) et $T$ = « test positif ». Applique la formule des probabilités totales pour trouver $\mathbb{P}(T)$, puis Bayes pour $\mathbb{P}(M \mid T)$.</p>`,
     solution: String.raw`
-<p>Données : $\mathbb{P}(M) = 10^{-4}$, $\mathbb{P}(M^c) = 1 - 10^{-4}$, $\mathbb{P}(T \mid M) = 0{,}99$, $\mathbb{P}(T^c \mid M^c) = 0{,}999$.</p>
+<p>Données : $\mathbb{P}(M) = 10^{-4}$, $\mathbb{P}(\overline{M}) = 1 - 10^{-4}$, $\mathbb{P}(T \mid M) = 0{,}99$, $\mathbb{P}(\overline{T} \mid \overline{M}) = 0{,}999$.</p>
 <ol>
-  <li><strong>Taux de faux positifs :</strong> $\mathbb{P}(T \mid M^c) = 1 - \mathbb{P}(T^c \mid M^c) = 1 - 0{,}999 = \mathbf{10^{-3}}$ (soit $0{,}1\,\%$).<br/>
-    <em>(La proba conjointe d’être sain ET positif vaut $\mathbb{P}(T \cap M^c) = 10^{-3}(1 - 10^{-4}) \approx 10^{-3}$.)</em></li>
-  <li><strong>Faux négatif :</strong> $\mathbb{P}(T^c \mid M) = 1 - 0{,}99 = 10^{-2}$, donc $\mathbb{P}(T^c \cap M) = 10^{-2} \times 10^{-4} = \mathbf{10^{-6}}$.</li>
+  <li><strong>Taux de faux positifs :</strong> $\mathbb{P}(T \mid \overline{M}) = 1 - \mathbb{P}(\overline{T} \mid \overline{M}) = 1 - 0{,}999 = \mathbf{10^{-3}}$ (soit $0{,}1\,\%$).<br/>
+    <em>(La proba conjointe d’être sain ET positif vaut $\mathbb{P}(T \cap \overline{M}) = 10^{-3}(1 - 10^{-4}) \approx 10^{-3}$.)</em></li>
+  <li><strong>Faux négatif :</strong> $\mathbb{P}(\overline{T} \mid M) = 1 - 0{,}99 = 10^{-2}$, donc $\mathbb{P}(\overline{T} \cap M) = 10^{-2} \times 10^{-4} = \mathbf{10^{-6}}$.</li>
   <li><strong>Probabilités totales :</strong>
-    $$\mathbb{P}(T) = \mathbb{P}(T \mid M)\mathbb{P}(M) + \mathbb{P}(T \mid M^c)\mathbb{P}(M^c) = 0{,}99 \times 10^{-4} + 10^{-3} \times (1 - 10^{-4}) \approx 1{,}099 \times 10^{-3}$$
+    $$\mathbb{P}(T) = \mathbb{P}(T \mid M)\mathbb{P}(M) + \mathbb{P}(T \mid \overline{M})\mathbb{P}(\overline{M}) = 0{,}99 \times 10^{-4} + 10^{-3} \times (1 - 10^{-4}) \approx 1{,}099 \times 10^{-3}$$
     <strong>Formule de Bayes :</strong>
     $$\mathbb{P}(M \mid T) = \frac{\mathbb{P}(T \mid M)\mathbb{P}(M)}{\mathbb{P}(T)} \approx \frac{0{,}99 \times 10^{-4}}{1{,}099 \times 10^{-3}} \approx \mathbf{9{,}0\,\%}$$</li>
   <li><strong>Non !</strong> Malgré $99\,\%$ et $99{,}9\,\%$ d’efficacité apparente, plus de $9$ tests positifs sur $10$ sont des faux positifs car la maladie est très rare ($10^{-4}$ est 10 fois plus petit que le taux de faux positifs $10^{-3}$).</li>

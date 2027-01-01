@@ -60,15 +60,15 @@ window.FLASHCARDS_DATA = [
     num: 4,
     category: 'Probabilités (Ch. 2)',
     shortLabel: 'Complémentaire ℙ(A)',
-    question: String.raw`Exprimer $\mathbb{P}(A)$ en fonction de $\mathbb{P}(A^c)$.`,
-    answer: String.raw`$$\mathbb{P}(A) = 1 - \mathbb{P}(A^c)$$`,
+    question: String.raw`Exprimer $\mathbb{P}(A)$ en fonction de $\mathbb{P}(\overline{A})$.`,
+    answer: String.raw`$$\mathbb{P}(A) = 1 - \mathbb{P}(\overline{A})$$`,
     example: String.raw`$\mathbb{P}(\text{au moins un } 6) = 1 - \mathbb{P}(\text{aucun } 6) = 1 - (5/6)^n$.`,
-    trap: String.raw`Notation équivalente : $A^c = \bar{A}$. Se démontre car $\Omega = A \cup A^c$ (union disjointe) et $\mathbb{P}(\Omega)=1$.`,
+    trap: String.raw`Notation équivalente sur les sujets : $\overline{A} = A^c$. Se démontre car $\Omega = A \cup \overline{A}$ (union disjointe) et $\mathbb{P}(\Omega)=1$.`,
     quizOptions: [
-      String.raw`$\mathbb{P}(A) = \dfrac{1}{\mathbb{P}(A^c)}$`,
-      String.raw`$\mathbb{P}(A) = -\mathbb{P}(A^c)$`,
-      String.raw`$\mathbb{P}(A) = 1 - \mathbb{P}(A^c)$`,
-      String.raw`$\mathbb{P}(A) = 1 + \mathbb{P}(A^c)$`
+      String.raw`$\mathbb{P}(A) = \dfrac{1}{\mathbb{P}(\overline{A})}$`,
+      String.raw`$\mathbb{P}(A) = -\mathbb{P}(\overline{A})$`,
+      String.raw`$\mathbb{P}(A) = 1 - \mathbb{P}(\overline{A})$`,
+      String.raw`$\mathbb{P}(A) = 1 + \mathbb{P}(\overline{A})$`
     ],
     quizAnswerIndex: 2
   },
@@ -111,15 +111,15 @@ window.FLASHCARDS_DATA = [
     num: 7,
     category: 'Probabilités (Ch. 2–3)',
     shortLabel: 'Partition ℙ(A)',
-    question: String.raw`Exprimer $\mathbb{P}(A)$ en fonction de $\mathbb{P}(A \cap B^c)$ et $\mathbb{P}(A \cap B)$.`,
-    answer: String.raw`$$\mathbb{P}(A) = \mathbb{P}(A \cap B^c) + \mathbb{P}(A \cap B)$$`,
-    example: String.raw`C’est la base de la formule des probabilités totales : $\mathbb{P}(A) = \mathbb{P}(A \mid B^c)\mathbb{P}(B^c) + \mathbb{P}(A \mid B)\mathbb{P}(B)$.`,
-    trap: String.raw`Valable car $(A \cap B^c)$ et $(A \cap B)$ sont <strong>disjoints</strong> et leur union vaut exactement $A$.`,
+    question: String.raw`Exprimer $\mathbb{P}(A)$ en fonction de $\mathbb{P}(A \cap \overline{B})$ et $\mathbb{P}(A \cap B)$.`,
+    answer: String.raw`$$\mathbb{P}(A) = \mathbb{P}(A \cap \overline{B}) + \mathbb{P}(A \cap B)$$`,
+    example: String.raw`C’est la base de la formule des probabilités totales : $\mathbb{P}(A) = \mathbb{P}(A \mid \overline{B})\mathbb{P}(\overline{B}) + \mathbb{P}(A \mid B)\mathbb{P}(B)$.`,
+    trap: String.raw`Valable car $(A \cap \overline{B})$ et $(A \cap B)$ sont <strong>disjoints</strong> et leur union vaut exactement $A$.`,
     quizOptions: [
-      String.raw`$\mathbb{P}(A) = \mathbb{P}(A \cap B^c)\,\mathbb{P}(A \cap B)$`,
-      String.raw`$\mathbb{P}(A) = \mathbb{P}(A \cap B^c) - \mathbb{P}(A \cap B)$`,
-      String.raw`$\mathbb{P}(A) = \mathbb{P}(A \cap B^c) + \mathbb{P}(A \cap B)$`,
-      String.raw`$\mathbb{P}(A) = 1 - \mathbb{P}(A \cap B^c) - \mathbb{P}(A \cap B)$`
+      String.raw`$\mathbb{P}(A) = \mathbb{P}(A \cap \overline{B})\,\mathbb{P}(A \cap B)$`,
+      String.raw`$\mathbb{P}(A) = \mathbb{P}(A \cap \overline{B}) - \mathbb{P}(A \cap B)$`,
+      String.raw`$\mathbb{P}(A) = \mathbb{P}(A \cap \overline{B}) + \mathbb{P}(A \cap B)$`,
+      String.raw`$\mathbb{P}(A) = 1 - \mathbb{P}(A \cap \overline{B}) - \mathbb{P}(A \cap B)$`
     ],
     quizAnswerIndex: 2
   },

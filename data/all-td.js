@@ -67,9 +67,9 @@ window.EXTRA_TD_DATA = [
   <li>$\Omega = \{P, F\}^n = \{(a_1, \dots, a_n) : \forall i,\ a_i \in \{P, F\}\}$.</li>
   <li>$A = \{(F, F, a_3, \dots, a_n) : a_3, \dots, a_n \in \{P, F\}\}$.</li>
   <li>$B_i = \{(a_1, \dots, a_n) \in \Omega : a_i = P\}$.</li>
-  <li>$A = B_1^c \cap B_2^c$.</li>
+  <li>$A = \overline{B_1} \cap \overline{B_2}$.</li>
   <li>$G = \bigcup_{i=1}^n B_i$.</li>
-  <li>Forme simple : $H = \bigcup_{1 \le i < j \le n} (B_i \cap B_j)$ <em>(équivalent à $G \cap \Big(\bigcup_{i=1}^n (B_i \cap \bigcap_{j \ne i} B_j^c)\Big)^c$)</em>.</li>
+  <li>Forme simple : $H = \bigcup_{1 \le i < j \le n} (B_i \cap B_j)$ <em>(équivalent à $G \cap \overline{\bigcup_{i=1}^n (B_i \cap \bigcap_{j \ne i} \overline{B_j})}$)</em>.</li>
 </ol>`
   },
 
@@ -194,20 +194,20 @@ $$\begin{aligned}
     categoryLabel: 'Probas finies',
     mode: 'Distanciel',
     statement: String.raw`
-<p>Soient $A$ et $B$ deux événements vérifiant : $\mathbb{P}(A^c) = 0{,}6$, $\mathbb{P}(B^c) = 0{,}7$ et $\mathbb{P}(A^c \cap B^c) = 0{,}55$.</p>
+<p>Soient $A$ et $B$ deux événements vérifiant : $\mathbb{P}(\overline{A}) = 0{,}6$, $\mathbb{P}(\overline{B}) = 0{,}7$ et $\mathbb{P}(\overline{A} \cap \overline{B}) = 0{,}55$.</p>
 <ol>
   <li>Calculer $\mathbb{P}(A \cup B)$ et $\mathbb{P}(A \cap B)$.</li>
   <li>Calculer la probabilité que $A$ se réalise mais pas $B$.</li>
   <li>Calculer la probabilité que $A$ se réalise ou que $B$ ne se réalise pas.</li>
 </ol>`,
-    hint: String.raw`<p>Utilise la loi de De Morgan : $A^c \cap B^c = (A \cup B)^c$, puis Poincaré pour retrouver $\mathbb{P}(A \cap B)$.</p>`,
+    hint: String.raw`<p>Utilise la loi de De Morgan : $\overline{A} \cap \overline{B} = \overline{A \cup B}$, puis Poincaré pour retrouver $\mathbb{P}(A \cap B)$.</p>`,
     solution: String.raw`
 <p>On a d’abord $\mathbb{P}(A) = 1 - 0{,}6 = 0{,}4$ et $\mathbb{P}(B) = 1 - 0{,}7 = 0{,}3$.</p>
 <ol>
-  <li>Par De Morgan, $(A \cup B)^c = A^c \cap B^c$, donc $\mathbb{P}(A \cup B) = 1 - \mathbb{P}(A^c \cap B^c) = 1 - 0{,}55 = \mathbf{0{,}45}$.<br/>
+  <li>Par De Morgan, $\overline{A \cup B} = \overline{A} \cap \overline{B}$, donc $\mathbb{P}(A \cup B) = 1 - \mathbb{P}(\overline{A} \cap \overline{B}) = 1 - 0{,}55 = \mathbf{0{,}45}$.<br/>
     Par Poincaré, $\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B) = 0{,}4 + 0{,}3 - 0{,}45 = \mathbf{0{,}25}$.</li>
-  <li>$\mathbb{P}(A \cap B^c) = \mathbb{P}(A) - \mathbb{P}(A \cap B) = 0{,}4 - 0{,}25 = \mathbf{0{,}15}$.</li>
-  <li>Par Poincaré : $\mathbb{P}(A \cup B^c) = \mathbb{P}(A) + \mathbb{P}(B^c) - \mathbb{P}(A \cap B^c) = 0{,}4 + 0{,}7 - 0{,}15 = \mathbf{0{,}95}$.</li>
+  <li>$\mathbb{P}(A \cap \overline{B}) = \mathbb{P}(A) - \mathbb{P}(A \cap B) = 0{,}4 - 0{,}25 = \mathbf{0{,}15}$.</li>
+  <li>Par Poincaré : $\mathbb{P}(A \cup \overline{B}) = \mathbb{P}(A) + \mathbb{P}(\overline{B}) - \mathbb{P}(A \cap \overline{B}) = 0{,}4 + 0{,}7 - 0{,}15 = \mathbf{0{,}95}$.</li>
 </ol>`
   },
   {
@@ -283,14 +283,14 @@ $$\begin{aligned}
   <li>Quelle est la probabilité d’avoir obtenu au moins $2$ numéros distincts ?</li>
   <li>Quelle est la probabilité d’avoir obtenu au moins une fois chacune des boules $1$, $2$ et $3$ ?</li>
 </ol>`,
-    hint: String.raw`<p>Pour Q3, note $A_i$ = « la boule $i$ sort au moins une fois », puis calcule $\mathbb{P}((A_1 \cap A_2 \cap A_3)^c) = \mathbb{P}(A_1^c \cup A_2^c \cup A_3^c)$ avec Poincaré à 3 événements !</p>`,
+    hint: String.raw`<p>Pour Q3, note $A_i$ = « la boule $i$ sort au moins une fois », puis calcule $\mathbb{P}(\overline{A_1 \cap A_2 \cap A_3}) = \mathbb{P}(\overline{A_1} \cup \overline{A_2} \cup \overline{A_3})$ avec Poincaré à 3 événements !</p>`,
     solution: String.raw`
 <ol>
   <li>$\Omega = \{1, \dots, n\}^N$ muni de la probabilité uniforme : $|\Omega| = n^N$.</li>
-  <li>Le contraire de $A$ (« au moins $2$ numéros distincts ») est $A^c$ (« tirer $N$ fois le même numéro »), de cardinal $n$. Donc :
+  <li>Le contraire de $A$ (« au moins $2$ numéros distincts ») est $\overline{A}$ (« tirer $N$ fois le même numéro »), de cardinal $n$. Donc :
     $$\mathbb{P}(A) = 1 - \frac{n}{n^N} = \mathbf{1 - \frac{1}{n^{N-1}}}$$</li>
-  <li>Pour $i \in \{1, 2, 3\}$, notons $A_i$ = « le numéro $i$ est obtenu au moins une fois ». Alors $A_i^c$ = « le numéro $i$ ne sort jamais » ($\mathbb{P}(A_i^c) = \left(\frac{n-1}{n}\right)^N$), $A_i^c \cap A_j^c$ = « ni $i$ ni $j$ ne sort » ($\left(\frac{n-2}{n}\right)^N$), et $A_1^c \cap A_2^c \cap A_3^c$ ($\left(\frac{n-3}{n}\right)^N$). Par De Morgan et Poincaré :
-    $$\mathbb{P}(A_1 \cap A_2 \cap A_3) = 1 - \mathbb{P}(A_1^c \cup A_2^c \cup A_3^c) = \mathbf{1 - 3\frac{(n-1)^N}{n^N} + 3\frac{(n-2)^N}{n^N} - \frac{(n-3)^N}{n^N}}$$</li>
+  <li>Pour $i \in \{1, 2, 3\}$, notons $A_i$ = « le numéro $i$ est obtenu au moins une fois ». Alors $\overline{A_i}$ = « le numéro $i$ ne sort jamais » ($\mathbb{P}(\overline{A_i}) = \left(\frac{n-1}{n}\right)^N$), $\overline{A_i} \cap \overline{A_j}$ = « ni $i$ ni $j$ ne sort » ($\left(\frac{n-2}{n}\right)^N$), et $\overline{A_1} \cap \overline{A_2} \cap \overline{A_3}$ ($\left(\frac{n-3}{n}\right)^N$). Par De Morgan et Poincaré :
+    $$\mathbb{P}(A_1 \cap A_2 \cap A_3) = 1 - \mathbb{P}(\overline{A_1} \cup \overline{A_2} \cup \overline{A_3}) = \mathbf{1 - 3\frac{(n-1)^N}{n^N} + 3\frac{(n-2)^N}{n^N} - \frac{(n-3)^N}{n^N}}$$</li>
 </ol>`
   },
   {
@@ -370,7 +370,7 @@ $$\begin{aligned}
     categoryLabel: 'Conditionnement',
     mode: 'Distanciel',
     statement: String.raw`
-<p>On note $E_n$ = « le jour $n$, le professeur oublie ses clés », $P_n = \mathbb{P}(E_n)$ et $Q_n = \mathbb{P}(E_n^c)$. On donne $P_1 = a$ et :</p>
+<p>On note $E_n$ = « le jour $n$, le professeur oublie ses clés », $P_n = \mathbb{P}(E_n)$ et $Q_n = \mathbb{P}(\overline{E_n})$. On donne $P_1 = a$ et :</p>
 <ul>
   <li>s’il oublie ses clés le jour $n$, il les oublie le jour $n+1$ avec proba $\frac{1}{10}$ ;</li>
   <li>s’il ne les oublie pas le jour $n$, il les oublie le jour $n+1$ avec proba $\frac{4}{10}$.</li>
@@ -384,8 +384,8 @@ $$\begin{aligned}
     hint: String.raw`<p>Pour Q3, cherche le point fixe $\ell$ tel que $\ell = \frac{4}{10} - \frac{3}{10}\ell$, puis montre que $(P_n - \ell)$ est géométrique de raison $-\frac{3}{10}$.</p>`,
     solution: String.raw`
 <ol>
-  <li>$(E_n, E_n^c)$ forme une partition de $\Omega$. Par la formule des probabilités totales :
-    $$P_{n+1} = \mathbb{P}(E_{n+1}|E_n)\mathbb{P}(E_n) + \mathbb{P}(E_{n+1}|E_n^c)\mathbb{P}(E_n^c) = \frac{1}{10}P_n + \frac{4}{10}Q_n$$</li>
+  <li>$(E_n, \overline{E_n})$ forme une partition de $\Omega$. Par la formule des probabilités totales :
+    $$P_{n+1} = \mathbb{P}(E_{n+1}|E_n)\mathbb{P}(E_n) + \mathbb{P}(E_{n+1}|\overline{E_n})\mathbb{P}(\overline{E_n}) = \frac{1}{10}P_n + \frac{4}{10}Q_n$$</li>
   <li>Comme $Q_n = 1 - P_n$ :
     $$P_{n+1} = \frac{1}{10}P_n + \frac{4}{10}(1 - P_n) = \mathbf{\frac{4}{10} - \frac{3}{10}P_n}$$</li>
   <li>Point fixe : $\ell = \frac{4}{10} - \frac{3}{10}\ell \iff \frac{13}{10}\ell = \frac{4}{10} \iff \ell = \frac{4}{13}$. La suite $u_n = P_n - \frac{4}{13}$ vérifie $u_{n+1} = -\frac{3}{10}u_n$, donc :
@@ -406,7 +406,7 @@ $$\begin{aligned}
     categoryLabel: 'Indépendance',
     mode: 'Distanciel',
     statement: String.raw`
-<p>On reprend les données de l’exercice 15 du TD1 : $\mathbb{P}(A^c) = 0{,}6$, $\mathbb{P}(B^c) = 0{,}7$ et $\mathbb{P}(A^c \cap B^c) = 0{,}55$.</p>
+<p>On reprend les données de l’exercice 15 du TD1 : $\mathbb{P}(\overline{A}) = 0{,}6$, $\mathbb{P}(\overline{B}) = 0{,}7$ et $\mathbb{P}(\overline{A} \cap \overline{B}) = 0{,}55$.</p>
 <ol>
   <li>Calculer $\mathbb{P}(A \cap B)$.</li>
   <li>En déduire que $A$ et $B$ ne sont pas indépendants.</li>

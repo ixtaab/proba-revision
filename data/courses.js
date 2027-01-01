@@ -111,7 +111,7 @@ window.COURSES_DATA = [
       <circle cx="95" cy="69" r="36" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
       <text x="95" y="73" class="v-tag">A</text>
       <text x="30" y="29" class="v-tag" style="fill:#3730a3;">Ω</text>
-      <text x="95" y="149" class="v-lbl">Aᶜ (Complémentaire)</text>
+      <text x="95" y="149" class="v-lbl"><tspan text-decoration="overline">A</tspan> (Complémentaire)</text>
       <text x="95" y="164" class="v-sub">« A ne se produit pas »</text>
     </g>
 
@@ -143,8 +143,8 @@ window.COURSES_DATA = [
     <tbody>
       <tr>
         <td>« $A_1$ seul se produit »</td>
-        <td>$A_1 \cap A_2^c \cap A_3^c$</td>
-        <td>Ne pas oublier les $A_i^c$ !</td>
+        <td>$A_1 \cap \overline{A_2} \cap \overline{A_3}$</td>
+        <td>Ne pas oublier les $\overline{A_i}$ !</td>
       </tr>
       <tr>
         <td>« Les trois se produisent »</td>
@@ -158,7 +158,7 @@ window.COURSES_DATA = [
       </tr>
       <tr>
         <td>« Aucun ne se produit »</td>
-        <td>$A_1^c \cap A_2^c \cap A_3^c = (A_1 \cup A_2 \cup A_3)^c$</td>
+        <td>$\overline{A_1} \cap \overline{A_2} \cap \overline{A_3} = \overline{A_1 \cup A_2 \cup A_3}$</td>
         <td>Loi de De Morgan !</td>
       </tr>
       <tr>
@@ -168,17 +168,17 @@ window.COURSES_DATA = [
       </tr>
       <tr>
         <td>« Au plus deux se produisent »</td>
-        <td>$(A_1 \cap A_2 \cap A_3)^c = A_1^c \cup A_2^c \cup A_3^c$</td>
+        <td>$\overline{A_1 \cap A_2 \cap A_3} = \overline{A_1} \cup \overline{A_2} \cup \overline{A_3}$</td>
         <td>Contraire de « les 3 »</td>
       </tr>
       <tr>
         <td>« Exactement deux se produisent »</td>
-        <td>$(A_1 \cap A_2 \cap A_3^c) \cup (A_1 \cap A_2^c \cap A_3) \cup (A_1^c \cap A_2 \cap A_3)$</td>
+        <td>$(A_1 \cap A_2 \cap \overline{A_3}) \cup (A_1 \cap \overline{A_2} \cap A_3) \cup (\overline{A_1} \cap A_2 \cap A_3)$</td>
         <td>3 cas disjoints</td>
       </tr>
       <tr>
         <td>« Un au plus se produit »</td>
-        <td>$(A_1^c \cap A_2^c) \cup (A_1^c \cap A_3^c) \cup (A_2^c \cap A_3^c)$</td>
+        <td>$(\overline{A_1} \cap \overline{A_2}) \cup (\overline{A_1} \cap \overline{A_3}) \cup (\overline{A_2} \cap \overline{A_3})$</td>
         <td>Contraire d’« au moins 2 »</td>
       </tr>
     </tbody>
@@ -187,7 +187,7 @@ window.COURSES_DATA = [
 
 <div class="callout formula">
   <div class="callout-title">🔑 Lois de De Morgan (toujours utiles)</div>
-  <p>$$(A \cup B)^c = A^c \cap B^c \qquad \text{et} \qquad (A \cap B)^c = A^c \cup B^c$$</p>
+  <p>$$\overline{A \cup B} = \overline{A} \cap \overline{B} \qquad \text{et} \qquad \overline{A \cap B} = \overline{A} \cup \overline{B}$$</p>
   <p>En français : « le contraire de <em>au moins un</em> est <em>aucun</em> » ; « le contraire de <em>tous</em> est <em>au moins un ne l’est pas</em> ».</p>
 </div>
 
@@ -197,7 +197,7 @@ window.COURSES_DATA = [
     <li>Définir explicitement $\Omega$ (uplet si ordre, ensemble $\mathcal{P}_k$ si simultané).</li>
     <li>Vérifier le nombre de parties : si $|\Omega| = n$, alors $|\mathcal{P}(\Omega)| = 2^n$ (ne jamais oublier $\emptyset$ et $\Omega$ !).</li>
     <li>Pour une phrase contenant « <strong>au plus</strong> » ou « <strong>au moins</strong> », toujours se demander si le <strong>complémentaire</strong> est plus court à écrire.</li>
-    <li>Si la phrase dit « <strong>exactement $k$</strong> », décomposer en cas <strong>incompatibles</strong> (disjoints) en fixant explicitement lesquels réussissent ($A_i$) et lesquels échouent ($A_j^c$).</li>
+    <li>Si la phrase dit « <strong>exactement $k$</strong> », décomposer en cas <strong>incompatibles</strong> (disjoints) en fixant explicitement lesquels réussissent ($A_i$) et lesquels échouent ($\overline{A_j}$).</li>
   </ol>
 </div>
 `
@@ -367,10 +367,10 @@ window.COURSES_DATA = [
   <div class="callout-title">🔑 À savoir démontrer et appliquer sans erreur</div>
   <ul>
     <li>$\mathbb{P}(\emptyset) = 0$</li>
-    <li><strong>Complémentaire (Q4) :</strong> $\mathbb{P}(A) = 1 - \mathbb{P}(A^c)$</li>
+    <li><strong>Complémentaire (Q4) :</strong> $\mathbb{P}(A) = 1 - \mathbb{P}(\overline{A})$</li>
     <li><strong>Croissance (Q5) :</strong> si $A \subset B$ (i.e. $A$ implique $B$), alors $\mathbb{P}(A) \le \mathbb{P}(B)$</li>
     <li><strong>Propriété de Poincaré (Q3) :</strong> $\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)$</li>
-    <li><strong>Partition / décomposition (Q7) :</strong> $\mathbb{P}(A) = \mathbb{P}(A \cap B^c) + \mathbb{P}(A \cap B)$</li>
+    <li><strong>Partition / décomposition (Q7) :</strong> $\mathbb{P}(A) = \mathbb{P}(A \cap \overline{B}) + \mathbb{P}(A \cap B)$</li>
   </ul>
   <p style="margin-top:0.45rem;"><em>Bonus (3 événements, TD1 Exo 14) :</em> $\mathbb{P}(A \cup B \cup C) = \mathbb{P}(A) + \mathbb{P}(B) + \mathbb{P}(C) - \mathbb{P}(A\cap B) - \mathbb{P}(A\cap C) - \mathbb{P}(B\cap C) + \mathbb{P}(A\cap B\cap C)$.</p>
 </div>
@@ -383,16 +383,16 @@ window.COURSES_DATA = [
       .p-s { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10.5px; fill: #334155; text-anchor: middle; }
     </style>
 
-    <!-- Left: Decomposition A = (A∩B^c) ⊔ (A∩B) -->
+    <!-- Left: Decomposition A = (A∩\overline{B}) ⊔ (A∩B) -->
     <rect x="10" y="10" width="315" height="135" class="p-box"/>
     <circle cx="132" cy="78" r="46" fill="#0284c7" fill-opacity="0.30" stroke="#0284c7" stroke-width="2"/>
     <clipPath id="cpB"><circle cx="132" cy="78" r="46"/></clipPath>
     <circle cx="198" cy="78" r="46" fill="#4338ca" fill-opacity="0.45" clip-path="url(#cpB)"/>
     <circle cx="198" cy="78" r="46" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5,4"/>
-    <text x="112" y="82" class="p-t" style="fill:#0369a1;">A∩Bᶜ</text>
+    <text x="112" y="82" class="p-t" style="fill:#0369a1;">A∩<tspan text-decoration="overline">B</tspan></text>
     <text x="165" y="82" class="p-t" style="fill:#1e1b4b;">A∩B</text>
     <text x="224" y="82" class="p-s">B</text>
-    <text x="167" y="166" class="p-t">ℙ(A) = ℙ(A ∩ Bᶜ) + ℙ(A ∩ B)</text>
+    <text x="167" y="166" class="p-t">ℙ(A) = ℙ(A ∩ <tspan text-decoration="overline">B</tspan>) + ℙ(A ∩ B)</text>
 
     <!-- Right: Poincaré -->
     <g transform="translate(355,0)">
@@ -415,7 +415,7 @@ window.COURSES_DATA = [
   <div class="callout-title">✅ Réflexe 1 — « Au moins un » $\longrightarrow$ passer au complémentaire !</div>
   <p>Calculer directement « au moins un cœur » ou « au moins deux personnes ont le même anniversaire » oblige à additionner plein de cas. Passe par :</p>
   <p>$$\mathbb{P}(\text{au moins un}) = 1 - \mathbb{P}(\text{aucun})$$</p>
-  <p><em>Exemple du cours (anniversaires parmi $N$ étudiants) :</em> $\mathbb{P}(A) = 1 - \mathbb{P}(A^c) = 1 - \frac{A_{365}^N}{365^N} = 1 - \frac{365!}{365^N(365-N)!}$.</p>
+  <p><em>Exemple du cours (anniversaires parmi $N$ étudiants) :</em> $\mathbb{P}(A) = 1 - \mathbb{P}(\overline{A}) = 1 - \frac{A_{365}^N}{365^N} = 1 - \frac{365!}{365^N(365-N)!}$.</p>
 </div>
 
 <div class="callout method">
@@ -452,7 +452,7 @@ window.COURSES_DATA = [
   <div class="callout-title">🔑 Définition (Q6 du programme)</div>
   <p>Soit $B$ un événement tel que $\mathbb{P}(B) > 0$. La probabilité de $A$ <strong>sachant $B$</strong> est :</p>
   <p>$$\mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} \qquad \Longleftrightarrow \qquad \mathbb{P}(A \cap B) = \mathbb{P}(A \mid B)\,\mathbb{P}(B)$$</p>
-  <p><strong>Propriété fondamentale :</strong> $A \mapsto \mathbb{P}(A \mid B)$ est une <em>vraie probabilité</em> ! Donc à $B$ fixé, toutes les formules du Ch. 2 restent vraies : $\mathbb{P}(A^c \mid B) = 1 - \mathbb{P}(A \mid B)$, Poincaré conditionné, etc.</p>
+  <p><strong>Propriété fondamentale :</strong> $A \mapsto \mathbb{P}(A \mid B)$ est une <em>vraie probabilité</em> ! Donc à $B$ fixé, toutes les formules du Ch. 2 restent vraies : $\mathbb{P}(\overline{A} \mid B) = 1 - \mathbb{P}(A \mid B)$, Poincaré conditionné, etc.</p>
 </div>
 
 <p><strong>Formule des probabilités totales (cas général) :</strong> si $(F_1, \dots, F_n)$ forment une partition de $\Omega$ (deux à deux disjoints, union $= \Omega$, $\mathbb{P}(F_i) > 0$), alors :</p>
@@ -496,28 +496,28 @@ window.COURSES_DATA = [
     <path d="M 226 174 L 395 196" class="br"/>
 
     <text x="276" y="34" class="lbl-p">ℙ(L|F) = 1/3</text>
-    <text x="274" y="95" class="lbl-p" style="fill:#64748b;">ℙ(Lᶜ|F) = 2/3</text>
+    <text x="274" y="95" class="lbl-p" style="fill:#64748b;">ℙ(<tspan text-decoration="overline">L</tspan>|F) = 2/3</text>
     <text x="276" y="143" class="lbl-p">ℙ(L|H) = 1/2</text>
-    <text x="274" y="203" class="lbl-p" style="fill:#64748b;">ℙ(Lᶜ|H) = 1/2</text>
+    <text x="274" y="203" class="lbl-p" style="fill:#64748b;">ℙ(<tspan text-decoration="overline">L</tspan>|H) = 1/2</text>
 
     <!-- Level 2 nodes -->
     <text x="405" y="38" class="lbl-n" style="fill:#4338ca;">L</text>
-    <text x="405" y="92" class="lbl-n" style="fill:#64748b;">Lᶜ</text>
+    <text x="405" y="92" class="lbl-n" style="fill:#64748b;"><tspan text-decoration="overline">L</tspan></text>
     <text x="405" y="146" class="lbl-n" style="fill:#4338ca;">L</text>
-    <text x="405" y="200" class="lbl-n" style="fill:#64748b;">Lᶜ</text>
+    <text x="405" y="200" class="lbl-n" style="fill:#64748b;"><tspan text-decoration="overline">L</tspan></text>
 
     <!-- Leaf probabilities -->
     <rect x="435" y="18" width="265" height="30" class="box-hi"/>
     <text x="448" y="38" class="lbl-res">ℙ(F∩L) = 0,4 × 1/3 = 2/15</text>
 
     <rect x="435" y="72" width="265" height="30" class="box-n"/>
-    <text x="448" y="92" class="lbl-res" style="fill:#64748b;">ℙ(F∩Lᶜ) = 0,4 × 2/3 = 4/15</text>
+    <text x="448" y="92" class="lbl-res" style="fill:#64748b;">ℙ(F∩<tspan text-decoration="overline">L</tspan>) = 0,4 × 2/3 = 4/15</text>
 
     <rect x="435" y="126" width="265" height="30" class="box-ok"/>
     <text x="448" y="146" class="lbl-res" style="fill:#047857;">ℙ(H∩L) = 0,6 × 1/2 = 3/10</text>
 
     <rect x="435" y="180" width="265" height="30" class="box-n"/>
-    <text x="448" y="200" class="lbl-res" style="fill:#64748b;">ℙ(H∩Lᶜ) = 0,6 × 1/2 = 3/10</text>
+    <text x="448" y="200" class="lbl-res" style="fill:#64748b;">ℙ(H∩<tspan text-decoration="overline">L</tspan>) = 0,6 × 1/2 = 3/10</text>
   </svg>
   <div class="figure-caption">Figure 4 — Règle d’or : on <strong>multiplie</strong> le long d’une branche, et on <strong>additionne</strong> les feuilles menant au même événement $L$.</div>
 </div>
@@ -527,7 +527,7 @@ window.COURSES_DATA = [
 <div class="callout method">
   <div class="callout-title">✅ Recette en 4 étapes pour tout exercice de Bayes</div>
   <ol>
-    <li><strong>Nommer</strong> clairement les événements de la partition (ex : $M$ malade / $M^c$ sain) et le test/résultat ($T$ positif).</li>
+    <li><strong>Nommer</strong> clairement les événements de la partition (ex : $M$ malade / $\overline{M}$ sain) et le test/résultat ($T$ positif).</li>
     <li><strong>Traduire</strong> chaque pourcentage en probabilité conditionnelle (ne jamais inverser $\mathbb{P}(T \mid M)$ et $\mathbb{P}(M \mid T)$ !).</li>
     <li>Calculer d’abord $\mathbb{P}(T)$ par la <strong>formule des probabilités totales</strong>.</li>
     <li>Conclure avec $\mathbb{P}(M \mid T) = \dfrac{\mathbb{P}(T \mid M)\mathbb{P}(M)}{\mathbb{P}(T)}$ (penser au résultat contre-intuitif des maladies rares : TD2 Exo 3 !).</li>

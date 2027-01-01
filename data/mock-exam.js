@@ -74,9 +74,9 @@ window.MOCK_EXAM_DATA = {
 </ul>`,
           solution: String.raw`
 <ul>
-  <li>(a) $E_1^c \cap E_2 \cap E_3^c$</li>
-  <li>(b) $E_1^c \cup E_2^c \cup E_3^c = (E_1 \cap E_2 \cap E_3)^c$ (contraire de « les 3 réussissent »)</li>
-  <li>(c) $(E_1^c \cap E_2^c) \cup (E_1^c \cap E_3^c) \cup (E_2^c \cap E_3^c)$ (contraire de « au moins 2 réussissent »)</li>
+  <li>(a) $\overline{E_1} \cap E_2 \cap \overline{E_3}$</li>
+  <li>(b) $\overline{E_1} \cup \overline{E_2} \cup \overline{E_3} = \overline{E_1 \cap E_2 \cap E_3}$ (contraire de « les 3 réussissent »)</li>
+  <li>(c) $(\overline{E_1} \cap \overline{E_2}) \cup (\overline{E_1} \cap \overline{E_3}) \cup (\overline{E_2} \cap \overline{E_3})$ (contraire de « au moins 2 réussissent »)</li>
 </ul>`
         }
       ]
@@ -196,7 +196,7 @@ window.MOCK_EXAM_DATA = {
           label: 'Question 3.2 (B — Filtre anti-spam)',
           points: 2,
           prompt: String.raw`
-<p>Un filtre anti-spam reçoit $30\,\%$ de spams ($S$) et $70\,\%$ de mails légitimes ($S^c$). Un spam est bloqué ($B$) dans $95\,\%$ des cas ; un mail légitime est bloqué à tort dans $5\,\%$ des cas.</p>
+<p>Un filtre anti-spam reçoit $30\,\%$ de spams ($S$) et $70\,\%$ de mails légitimes ($\overline{S}$). Un spam est bloqué ($B$) dans $95\,\%$ des cas ; un mail légitime est bloqué à tort dans $5\,\%$ des cas.</p>
 <ol>
   <li>Calculer $\mathbb{P}(B)$ via la formule des probabilités totales.</li>
   <li>Un mail vient d’être bloqué. Quelle est la probabilité que ce soit réellement un spam, $\mathbb{P}(S \mid B)$ ?</li>
@@ -213,7 +213,7 @@ window.MOCK_EXAM_DATA = {
           solution: String.raw`
 <ol>
   <li><strong>Probabilités totales :</strong>
-    $$\mathbb{P}(B) = \mathbb{P}(B \mid S)\mathbb{P}(S) + \mathbb{P}(B \mid S^c)\mathbb{P}(S^c) = 0{,}95 \times 0{,}30 + 0{,}05 \times 0{,}70 = 0{,}285 + 0{,}035 = \mathbf{0{,}32}$$</li>
+    $$\mathbb{P}(B) = \mathbb{P}(B \mid S)\mathbb{P}(S) + \mathbb{P}(B \mid \overline{S})\mathbb{P}(\overline{S}) = 0{,}95 \times 0{,}30 + 0{,}05 \times 0{,}70 = 0{,}285 + 0{,}035 = \mathbf{0{,}32}$$</li>
   <li><strong>Formule de Bayes :</strong>
     $$\mathbb{P}(S \mid B) = \frac{\mathbb{P}(B \mid S)\mathbb{P}(S)}{\mathbb{P}(B)} = \frac{0{,}285}{0{,}32} = \frac{57}{64} \approx \mathbf{0{,}891}\ (89{,}1\,\%)$$</li>
   <li><strong>Indépendance ?</strong> Non ! Car $\mathbb{P}(S \mid B) = \frac{57}{64} \approx 0{,}891 \ne 0{,}30 = \mathbb{P}(S)$ (ou de façon équivalente $\mathbb{P}(S \cap B) = 0{,}285 \ne 0{,}30 \times 0{,}32 = 0{,}096$).</li>

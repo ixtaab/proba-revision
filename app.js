@@ -49,6 +49,12 @@
   let exoFilter = 'all';
   let exoOpen = {}; // { [id]: { hint: bool, sol: bool } }
 
+  // All TD page state
+  let allTdSheet = 'all';    // 'all' | 'TD1' | 'TD2'
+  let allTdStatus = 'all';   // 'all' | 'priority' | 'bonus' | 'out'
+  let allTdSearch = '';
+  let allTdExpandAll = false;
+
   // Mock Exam state
   let mockCourseIds = [1, 3, 6, 12, 15]; // Initial 5 official questions drawn from the 15
   let mockRevealAll = false;
@@ -122,10 +128,12 @@
     const fcDone = window.FLASHCARDS_DATA.filter(f => state.flashcardStatus[f.id] === 'mastered').length;
     const exoTotal = window.EXERCISES_DATA.length;
     const exoDone = window.EXERCISES_DATA.filter(e => state.exerciseDone[e.id]).length;
+    const allTdTotal = (window.ALL_TD_DATA || []).length;
+    const allTdDone = (window.ALL_TD_DATA || []).filter(e => state.exerciseDone[e.id]).length;
     const total = coursesTotal + fcTotal + exoTotal;
     const done = coursesDone + fcDone + exoDone;
     const pct = total ? Math.round((done / total) * 100) : 0;
-    return { coursesDone, coursesTotal, fcDone, fcTotal, exoDone, exoTotal, done, total, pct };
+    return { coursesDone, coursesTotal, fcDone, fcTotal, exoDone, exoTotal, allTdDone, allTdTotal, done, total, pct };
   }
 
   function updateSidebarProgress() {
@@ -133,6 +141,8 @@
     document.getElementById('nav-count-courses').textContent = `${s.coursesDone}/${s.coursesTotal}`;
     document.getElementById('nav-count-flashcards').textContent = `${s.fcDone}/${s.fcTotal}`;
     document.getElementById('nav-count-exercises').textContent = `${s.exoDone}/${s.exoTotal}`;
+    const allTdBadge = document.getElementById('nav-count-alltd');
+    if (allTdBadge) allTdBadge.textContent = `${s.allTdDone}/${s.allTdTotal}`;
     document.getElementById('global-progress-pct').textContent = `${s.pct}%`;
     document.getElementById('global-progress-bar').style.width = `${s.pct}%`;
     document.getElementById('global-progress-detail').textContent = `${s.done} / ${s.total} éléments validés`;
@@ -170,6 +180,7 @@
       case 'courses': renderCourses(); break;
       case 'flashcards': renderFlashcards(); break;
       case 'exercises': renderExercises(); break;
+      case 'all-td': renderAllTd(); break;
       case 'mock-exam': renderMockExam(); break;
       default: renderHome();
     }
@@ -291,7 +302,14 @@
           `;
         }).join('')}
       </div>
+
+      <div class="all-td-banner">
+        <p><strong>Tu veux aussi t’entraîner sur les autres exercices ?</strong> Retrouve l’intégralité des feuilles TD1 (21 exos) et TD2 (30 exos) regroupés et corrigés.</p>
+        <button class="btn btn-primary btn-sm" id="goto-all-td-btn">📂 Voir les 51 exos de TD →</button>
+      </div>
     `;
+
+    document.getElementById('goto-all-td-btn')?.addEventListener('click', () => navigate('all-td'));
 
     mainEl.querySelectorAll('[data-goto]').forEach(el => {
       el.addEventListener('click', () => navigate(el.dataset.goto, { chapter: el.dataset.chapter }));
@@ -766,7 +784,14 @@
           `;
         }).join('')}
       </div>
+
+      <div class="all-td-banner">
+        <p><strong>Tu veux aussi t’entraîner sur les autres exercices ?</strong> Retrouve l’intégralité des feuilles TD1 (21 exos) et TD2 (30 exos) regroupés et corrigés.</p>
+        <button class="btn btn-primary btn-sm" id="goto-all-td-btn">📂 Voir les 51 exos de TD →</button>
+      </div>
     `;
+
+    document.getElementById('goto-all-td-btn')?.addEventListener('click', () => navigate('all-td'));
 
     mainEl.querySelectorAll('[data-exo-cat]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -796,6 +821,230 @@
         renderMath(mainEl);
       });
     });
+  }
+
+  /* =========================================================
+     VIEW 4B: TOUS LES TD (51 EXERCICES TD1 + TD2)
+     ========================================================= */
+  function stripHtml(html) {
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  function getFilteredAllTd() {
+    const all = window.ALL_TD_DATA || [];
+    const q = allTdSearch.trim().toLowerCase();
+    return all.filter(e => {
+      if (allTdSheet !== 'all' && e.td !== allTdSheet) return false;
+      if (allTdStatus !== 'all' && e.status !== allTdStatus) return false;
+      if (q) {
+        const hay = `${e.td} exo ${e.num} exercice ${e.num} ${e.title} ${e.rubric} ${e.categoryLabel} ${stripHtml(e.statement)}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderAllTdResults() {
+    const resultsEl = document.getElementById('all-td-results');
+    const countEl = document.getElementById('all-td-match-count');
+    if (!resultsEl) return;
+
+    const filtered = getFilteredAllTd();
+    if (countEl) countEl.textContent = `${filtered.length} affiché${filtered.length > 1 ? 's' : ''}`;
+
+    if (!filtered.length) {
+      resultsEl.innerHTML = `
+        <div class="card" style="text-align:center; padding:2.2rem;">
+          <p style="margin:0 0 0.85rem; color:var(--text-secondary);">Aucun exercice ne correspond à ta recherche.</p>
+          <button class="btn btn-sm btn-primary" id="all-td-clear-filters">Réinitialiser les filtres</button>
+        </div>
+      `;
+      document.getElementById('all-td-clear-filters')?.addEventListener('click', () => {
+        allTdSheet = 'all';
+        allTdStatus = 'all';
+        allTdSearch = '';
+        renderAllTd();
+        renderMath(mainEl);
+      });
+      return;
+    }
+
+    // Group by (td, rubric) preserving numeric order
+    const groups = [];
+    for (const exo of filtered) {
+      const key = `${exo.td} — ${exo.rubric}`;
+      let g = groups[groups.length - 1];
+      if (!g || g.key !== key) {
+        g = { key, td: exo.td, rubric: exo.rubric, items: [] };
+        groups.push(g);
+      }
+      g.items.push(exo);
+    }
+
+    resultsEl.innerHTML = groups.map(g => `
+      <div class="rubric-divider">
+        <h2>
+          <span class="badge ${g.td === 'TD1' ? 'badge-s' : 'badge-sky'}">${g.td}</span>
+          <span>${g.rubric}</span>
+        </h2>
+        <span class="rubric-count">${g.items.length} exo${g.items.length > 1 ? 's' : ''}</span>
+      </div>
+      <div class="exercise-list">
+        ${g.items.map(exo => {
+          const done = !!state.exerciseDone[exo.id];
+          const open = exoOpen[exo.id] || { hint: false, sol: false };
+          const solOpen = allTdExpandAll || open.sol;
+          const statusBadge = exo.status === 'priority'
+            ? '<span class="badge badge-s">⭐ Prioritaire examen</span>'
+            : exo.status === 'out'
+              ? '<span class="badge badge-muted">🚫 Hors prog. janv. 2027</span>'
+              : '<span class="badge badge-sky">📘 Entraînement</span>';
+
+          return `
+            <article class="exo-card ${done ? 'done' : ''} ${exo.status === 'out' ? 'out-of-scope' : ''}" id="alltd-${exo.id}">
+              <div class="exo-header">
+                <div class="exo-badges">
+                  <span class="badge badge-indigo">${exo.td} · Exo ${exo.num}</span>
+                  ${statusBadge}
+                  <span class="badge badge-muted">${exo.categoryLabel}</span>
+                </div>
+                <label class="exo-done-label">
+                  <input type="checkbox" data-alltd-done="${exo.id}" ${done ? 'checked' : ''} />
+                  <span>${done ? 'Fait ✓' : 'Marquer fait'}</span>
+                </label>
+              </div>
+              <h3 class="exo-title">${exo.title}</h3>
+              <div class="exo-statement">${exo.statement}</div>
+
+              <div class="exo-actions">
+                <button class="btn btn-sm ${open.hint ? 'btn-amber' : ''}" data-alltd-toggle="${exo.id}" data-kind="hint">
+                  💡 ${open.hint ? 'Masquer l’indice' : 'Indice'}
+                </button>
+                <button class="btn btn-sm ${solOpen ? 'btn-emerald' : 'btn-primary'}" data-alltd-toggle="${exo.id}" data-kind="sol">
+                  ✅ ${solOpen ? 'Masquer la correction' : 'Correction détaillée'}
+                </button>
+              </div>
+
+              <div class="collapse-panel hint ${open.hint ? 'open' : ''}">
+                <div class="panel-heading">💡 Réflexe méthodologique</div>
+                ${exo.hint}
+              </div>
+
+              <div class="collapse-panel solution ${solOpen ? 'open' : ''}">
+                <div class="panel-heading">✅ Correction détaillée pas à pas</div>
+                ${exo.solution}
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `).join('');
+
+    resultsEl.querySelectorAll('[data-alltd-done]').forEach(chk => {
+      chk.addEventListener('change', () => {
+        state.exerciseDone[chk.dataset.alltdDone] = chk.checked;
+        saveState();
+        updateSidebarProgress();
+        renderAllTdResults();
+        renderMath(resultsEl);
+      });
+    });
+
+    resultsEl.querySelectorAll('[data-alltd-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.alltdToggle;
+        const kind = btn.dataset.kind;
+        if (!exoOpen[id]) exoOpen[id] = { hint: false, sol: false };
+        if (kind === 'sol' && allTdExpandAll) {
+          allTdExpandAll = false;
+          const expandBtn = document.getElementById('all-td-expand-btn');
+          if (expandBtn) expandBtn.textContent = '👁 Tout déplier (corrigés)';
+        }
+        exoOpen[id][kind] = !exoOpen[id][kind];
+        renderAllTdResults();
+        renderMath(resultsEl);
+      });
+    });
+  }
+
+  function renderAllTd() {
+    const all = window.ALL_TD_DATA || [];
+    const td1Count = all.filter(e => e.td === 'TD1').length;
+    const td2Count = all.filter(e => e.td === 'TD2').length;
+    const prioCount = all.filter(e => e.status === 'priority').length;
+    const bonusCount = all.filter(e => e.status === 'bonus').length;
+    const outCount = all.filter(e => e.status === 'out').length;
+    const doneCount = all.filter(e => state.exerciseDone[e.id]).length;
+
+    mainEl.innerHTML = `
+      <header class="view-header">
+        <div class="eyebrow">📂 Banque complète · TD1 (21) + TD2 (30)</div>
+        <h1>Tous les exercices de TD (${all.length})</h1>
+        <p class="view-lead">L’intégralité des feuilles de TD officielles de Nantes Université, classées par feuille et rubrique, avec indice, correction complète et repère de priorité pour le <strong>7 janvier 2027</strong>. Ta progression est synchronisée avec la page <em>16 Exos types</em>.</p>
+      </header>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.85rem; margin-bottom:0.85rem;">
+        <div class="td-sheet-tabs" role="tablist">
+          <button class="td-sheet-tab ${allTdSheet === 'all' ? 'active' : ''}" data-td-sheet="all">Toutes (${all.length})</button>
+          <button class="td-sheet-tab ${allTdSheet === 'TD1' ? 'active' : ''}" data-td-sheet="TD1">TD1 — Dénombrement &amp; probas (${td1Count})</button>
+          <button class="td-sheet-tab ${allTdSheet === 'TD2' ? 'active' : ''}" data-td-sheet="TD2">TD2 — Cond., v.a. &amp; suites (${td2Count})</button>
+        </div>
+        <span class="badge badge-ok">${doneCount} / ${all.length} faits</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills">
+          <button class="pill ${allTdStatus === 'all' ? 'active' : ''}" data-td-status="all">Tous (${all.length})</button>
+          <button class="pill ${allTdStatus === 'priority' ? 'active' : ''}" data-td-status="priority">⭐ Prioritaires (${prioCount})</button>
+          <button class="pill ${allTdStatus === 'bonus' ? 'active' : ''}" data-td-status="bonus">📘 Entraînement (${bonusCount})</button>
+          <button class="pill ${allTdStatus === 'out' ? 'active' : ''}" data-td-status="out">🚫 Hors prog. (${outCount})</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+          <div class="td-search-wrap">
+            <span class="td-search-icon">🔍</span>
+            <input type="search" id="all-td-search" class="td-search-input" placeholder="Chercher (ex : urne, Monty Hall, 17, Bayes...)" value="${allTdSearch.replace(/"/g, '&quot;')}" />
+          </div>
+          <button class="btn btn-sm" id="all-td-expand-btn">${allTdExpandAll ? '🙈 Tout replier' : '👁 Tout déplier (corrigés)'}</button>
+        </div>
+      </div>
+
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.4rem;" id="all-td-match-count"></div>
+      <div id="all-td-results"></div>
+    `;
+
+    mainEl.querySelectorAll('[data-td-sheet]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        allTdSheet = btn.dataset.tdSheet;
+        renderAllTd();
+        renderMath(mainEl);
+      });
+    });
+
+    mainEl.querySelectorAll('[data-td-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        allTdStatus = btn.dataset.tdStatus;
+        renderAllTd();
+        renderMath(mainEl);
+      });
+    });
+
+    document.getElementById('all-td-search')?.addEventListener('input', e => {
+      allTdSearch = e.target.value;
+      renderAllTdResults();
+      const res = document.getElementById('all-td-results');
+      if (res) renderMath(res);
+    });
+
+    document.getElementById('all-td-expand-btn')?.addEventListener('click', () => {
+      allTdExpandAll = !allTdExpandAll;
+      const btn = document.getElementById('all-td-expand-btn');
+      if (btn) btn.textContent = allTdExpandAll ? '🙈 Tout replier' : '👁 Tout déplier (corrigés)';
+      renderAllTdResults();
+      const res = document.getElementById('all-td-results');
+      if (res) renderMath(res);
+    });
+
+    renderAllTdResults();
   }
 
   /* =========================================================

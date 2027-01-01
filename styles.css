@@ -1485,6 +1485,133 @@ table.data-table .cell-zero-trap {
 .collapse-panel.hint .panel-heading { color: var(--amber); }
 .collapse-panel.solution .panel-heading { color: var(--emerald); }
 
+/* All TD Page */
+.td-sheet-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  padding: 0.32rem;
+  border-radius: 13px;
+  margin-bottom: 1rem;
+}
+
+.td-sheet-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.48rem 0.95rem;
+  border-radius: 9px;
+  font-size: 0.87rem;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.td-sheet-tab:hover {
+  color: var(--text);
+}
+
+.td-sheet-tab.active {
+  background: var(--bg-elevated);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.td-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+}
+
+.td-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.td-search-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.56rem 0.9rem 0.56rem 2.35rem;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.td-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.rubric-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.9rem 0 0.85rem;
+  padding-bottom: 0.48rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.rubric-divider:first-child {
+  margin-top: 0.5rem;
+}
+
+.rubric-divider h2 {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rubric-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.exo-card.out-of-scope {
+  border-left: 4px solid var(--border-strong);
+  opacity: 0.92;
+}
+
+.all-td-banner {
+  margin-top: 1.6rem;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 14px;
+  padding: 1.15rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.all-td-banner p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.all-td-banner strong {
+  color: var(--text);
+}
+
 /* Mock Exam */
 .exam-sticky-bar {
   position: sticky;

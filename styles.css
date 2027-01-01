@@ -50,6 +50,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b1120;
   --bg-elevated: #111827;
   --bg-muted: #1e293b;

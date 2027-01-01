@@ -945,6 +945,12 @@
         state.exerciseDone[chk.dataset.alltdDone] = chk.checked;
         saveState();
         updateSidebarProgress();
+        const donePill = document.getElementById('all-td-done-pill');
+        if (donePill) {
+          const allList = window.ALL_TD_DATA || [];
+          const dc = allList.filter(e => state.exerciseDone[e.id]).length;
+          donePill.textContent = `${dc} / ${allList.length} faits`;
+        }
         renderAllTdResults();
         renderMath(resultsEl);
       });
@@ -989,7 +995,7 @@
           <button class="td-sheet-tab ${allTdSheet === 'TD1' ? 'active' : ''}" data-td-sheet="TD1">TD1 — Dénombrement &amp; probas (${td1Count})</button>
           <button class="td-sheet-tab ${allTdSheet === 'TD2' ? 'active' : ''}" data-td-sheet="TD2">TD2 — Cond., v.a. &amp; suites (${td2Count})</button>
         </div>
-        <span class="badge badge-ok">${doneCount} / ${all.length} faits</span>
+        <span class="badge badge-ok" id="all-td-done-pill">${doneCount} / ${all.length} faits</span>
       </div>
 
       <div class="toolbar">
